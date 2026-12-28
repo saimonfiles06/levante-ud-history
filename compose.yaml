@@ -29,6 +29,17 @@ services:
     depends_on:
       db:
         condition: service_healthy
-
+  backend:
+    build: ./backend
+    environment:
+      DATA_FILE: /app/data/wikidata.json
+      PORT: 3000
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      flyway:
+        condition: service_completed_successfully
 volumes:
   pg_data:

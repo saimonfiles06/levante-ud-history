@@ -1,0 +1,6 @@
+import { createApp } from './presentation/app.js';
+import { config } from './config.js';
+
+createApp().listen(config.port, () => {
+  console.log(`API escuchando en http://localhost:${config.port}`);
+});
